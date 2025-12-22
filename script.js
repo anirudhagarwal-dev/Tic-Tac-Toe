@@ -3,6 +3,7 @@ let resetbBtn = document.querySelector("#reset-btn");
 let newGameBtn = document.querySelector("#new-btn");
 let msgcontainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg");
+let mainEl = document.querySelector("main");
 
 let turnO = true; //playerX, playerO
 
@@ -21,6 +22,7 @@ const resetGame = () => {
      turnO = true;
      enableBoxes();
      msgcontainer.classList.add("hide");
+     if (mainEl) mainEl.classList.remove("hide");
 };
 
 boxes.forEach((box) => {
@@ -54,14 +56,16 @@ const enableBoxes = () => {
 };
 
 const showWinner = (winner) => {
-    msg.innerText = `Congratulations, Winner is ${winner}`;
+    msg.innerText = winner === "O" ? "Player O Wins!" : "Player X Wins!";
     msgcontainer.classList.remove("hide");
+    if (mainEl) mainEl.classList.add("hide");
     disableBoxes();
 };
 
 const showDraw = () => {
-    msg.innerText = "It's a draw!";
+    msg.innerText = "It's a Draw!";
     msgcontainer.classList.remove("hide");
+    if (mainEl) mainEl.classList.add("hide");
     disableBoxes();
 };
 
